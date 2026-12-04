@@ -360,7 +360,7 @@ async function getFlightDetails(flightId) {
 // Airport cache
 // ------------------------------------------------------------------
 
-/** "JED" -> { data, fetchedAt, inflight }. Unknown codes are not cached. */
+/** "ATL" -> { data, fetchedAt, inflight }. Unknown codes are not cached. */
 const airportCache = new Map();
 
 /** Coordinates and names of one airport (looked up by IATA or ICAO code). */
@@ -532,7 +532,7 @@ app.get("/api/flight/:id", async (req, res) => {
 });
 
 /**
- * GET /api/airport/JED - position of an airport from its IATA (3 letters) or
+ * GET /api/airport/ATL - position of an airport from its IATA (3 letters) or
  * ICAO (4 letters) code. 404 if FlightRadar24 does not know the code.
  */
 app.get("/api/airport/:code", async (req, res) => {
@@ -542,7 +542,7 @@ app.get("/api/airport/:code", async (req, res) => {
   if (!/^[A-Z0-9]{3,4}$/.test(code)) {
     return res.status(400).json({
       error: "Invalid airport code",
-      details: "Use a 3-letter IATA (JED) or 4-letter ICAO (OEJN) code."
+      details: "Use a 3-letter IATA (ATL) or 4-letter ICAO (KATL) code."
     });
   }
 
@@ -601,7 +601,7 @@ app.post("/api/schedule", express.json({ limit: "4kb" }), async (req, res) => {
   } catch (error) {
     if (error instanceof NotFoundError) {
       return res.status(400).json({
-        error: `Airport "${checked.value.airport}" was not found. Use a 3-letter IATA (JED) or 4-letter ICAO (OEJN) code.`
+        error: `Airport "${checked.value.airport}" was not found. Use a 3-letter IATA (ATL) or 4-letter ICAO (KATL) code.`
       });
     }
     console.warn(`Airport lookup for a new schedule failed, saving anyway: ${error.message}`);

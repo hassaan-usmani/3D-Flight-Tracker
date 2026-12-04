@@ -80,7 +80,7 @@ Fill in the **Track a flight** form:
 | --- | --- |
 | Passenger name | Free text (up to 60 characters). Shown on the card, the map and the log |
 | Flight code | The number on the ticket, e.g. `SV705`, `BA 117`, `EK203` (spaces and case are ignored). See "PNRs" below |
-| From airport | IATA (`JED`) or ICAO (`OEJN`) code. As you type, the page looks it up and shows the airport name and its time zone ("Jeddah King Abdulaziz International Airport · Jeddah · UTC+3"). An unknown code is refused |
+| From airport | IATA (`ATL`) or ICAO (`KATL`) code. As you type, the page looks it up and shows the airport name and its time zone ("Hartsfield-Jackson Atlanta International Airport"). An unknown code is refused |
 | Departure date and time | **The time on the ticket, i.e. local time at the departure airport**, not the time on your computer. The page converts it using the airport's UTC offset (shown under the field) and sends the exact instant to the server |
 
 The flight appears under **Your flights**. Click it to see its card: status chip,
@@ -213,7 +213,7 @@ matching tolerance (8 hours) are generous enough that the flight is still found.
 | **Camera** buttons (in *Settings*, only while following) | **Free** (rotate / tilt yourself), **Chase** (behind), **Side**, **Nose** (in front), **Top** (straight down), **Orbit** (slow circle). Every angle except Free locks bearing and tilt. **Zoom is the distance from the camera to the plane**: it stays the same while the plane climbs or descends (the map zooms itself to make room), each zoom step halves or doubles that distance, and you cannot zoom closer than 120 m |
 | **Flight bar** (bottom, only while following) | Callsign / flight number and phase on the left, then **Speed**, **Departure**, **Arrival** (scheduled), **Est. arrival**, and a **Stop following** button. `Esc` or clicking the empty map also stop following; the search stays where the plane was |
 | *Settings* panel `-` button, or the gear button in the top-right column | Minimises / restores the Settings panel |
-| *Location: airport code* | Type an IATA (`JED`, `ATL`) or ICAO (`OEJN`) code and press *Go*: the server looks it up, then the map flies there and `CONFIG.center` is updated, so the next aircraft request is made from the airport |
+| *Location: airport code* | Type an IATA (`ATL`) or ICAO (`KATL`) code and press *Go*: the server looks it up, then the map flies there and `CONFIG.center` is updated, so the next aircraft request is made from the airport |
 | *Location: Lat / Lon* | Same, from raw coordinates |
 | *Location: Range* slider | Search radius in nautical miles (5-250), written to `CONFIG.radiusNm`. Above 60 nm the server makes an extra, coarser request for the outer ring (see "Position precision") |
 | Location while following | The airport / coordinate boxes and the range slider are disabled (the search is made from the plane) |

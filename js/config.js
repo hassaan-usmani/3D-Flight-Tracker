@@ -9,11 +9,8 @@
 export const CONFIG = {
   // ---- where to look ---------------------------------------------------
 
-  /** Map centre AND the centre of the aircraft search, as [longitude, latitude].
-   *  Default: London Heathrow. Jeddah would be [39.1505, 21.6796]. */
-  // center: [-0.45, 51.47],
-  center: [39.1505, 21.6796],
-  // center: [-84.4279, 33.6367],
+  /** Map centre AND the centre of the aircraft search, as [longitude, latitude]. */
+  center: [-84.4279, 33.6367],
 
   /** Aircraft search radius in nautical miles (the server caps it at 250).
    *  Positions are exact (~10 m) within 60 nm of the centre; planes further

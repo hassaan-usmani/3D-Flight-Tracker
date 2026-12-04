@@ -20,3 +20,9 @@ Thumbs.db
 .env
 .env.*
 *.log
+
+# Experiments
+experiments/
+
+# Test fixtures
+test/

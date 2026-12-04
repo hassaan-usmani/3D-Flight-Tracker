@@ -197,8 +197,8 @@ function initForm() {
     const time = $("f-time").value;
 
     if (!name) return fail("Enter the passenger's name.", "f-name");
-    if (!FLIGHT_CODE_RE.test(flightCode)) return fail("Enter a flight code such as SV705.", "f-code");
-    if (!AIRPORT_RE.test(code)) return fail("Enter the departure airport code, e.g. JED.", "f-airport");
+    if (!FLIGHT_CODE_RE.test(flightCode)) return fail("Enter a flight code such as DL2981.", "f-code");
+    if (!AIRPORT_RE.test(code)) return fail("Enter the departure airport code, e.g. ATL.", "f-airport");
     if (!date) return fail("Choose the departure date.", "f-date");
     if (!time) return fail("Enter the departure time.", "f-time");
 

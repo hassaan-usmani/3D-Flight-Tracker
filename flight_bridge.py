@@ -24,14 +24,14 @@ Five modes
 
 3. Coordinates of an airport     (called when you type an airport code):
 
-       python flight_bridge.py --airport JED
+       python flight_bridge.py --airport ATL
 
-   stdout: {"iata": "JED", "icao": "OEJN", "name": ..., "city": ..., "country": ...,
+   stdout: {"iata": "ATL", "icao": "KATL", "name": ..., "city": ..., "country": ...,
             "lat": 21.67, "lon": 39.15, "elevationFt": 48}
 
 4. Departures of an airport     (called by the flight tracker, see lib/tracker.js):
 
-       python flight_bridge.py --departures JED [--page 1] [--limit 100]
+       python flight_bridge.py --departures ATL [--page 1] [--limit 100]
 
    stdout: {"airport": {...}, "page": 1, "totalPages": 9, "flights": [ {...}, ... ]}
    Every flight has its number, codeshare numbers, the FlightRadar24 `id`
@@ -41,7 +41,7 @@ Five modes
 
        python flight_bridge.py --find-live SV705
 
-   stdout: {"flights": [{"id": ..., "flightNumber": ..., "from": "JED", "to": "RUH", ...}]}
+   stdout: {"flights": [{"id": ..., "flightNumber": ..., "from": "ATL", "to": "MSP", ...}]}
 
 On failure the script prints {"error": "...", "rateLimited": bool,
 "notFound": bool} to stderr and exits with status 1. `notFound` is true when
@@ -338,7 +338,7 @@ def airport_from_details(code: str, details: Dict[str, Any]) -> Dict[str, Any]:
 
 
 def fetch_airport(code: str) -> Dict[str, Any]:
-    """Position, name and time zone of an airport from its IATA (JED) or ICAO (OEJN) code."""
+    """Position, name and time zone of an airport from its IATA (ATL) or ICAO (KATL) code."""
     api = build_api()
 
     # Raises AirportNotFoundError for unknown codes.

@@ -146,7 +146,7 @@ export function describeStatus(flight, now) {
   }
 }
 
-/** Departure airport -> "JED", arrival -> "RUH" (best available codes). */
+/** Departure airport -> "ATL", arrival -> "MSP" (best available codes). */
 export function routeCodes(flight) {
   const from = (flight.flight && flight.flight.origin && (flight.flight.origin.iata || flight.flight.origin.icao)) ||
     (flight.airportInfo && (flight.airportInfo.iata || flight.airportInfo.icao)) ||

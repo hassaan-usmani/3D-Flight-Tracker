@@ -324,7 +324,7 @@ function initLocation(map) {
     const input = $("airport-input");
     const code = input.value.trim().toUpperCase();
     if (!AIRPORT_CODE.test(code)) {
-      return showLocationNote("Enter a 3-letter IATA (JED) or 4-letter ICAO (OEJN) code.", true);
+      return showLocationNote("Enter a 3-letter IATA (ATL) or 4-letter ICAO (KATL) code.", true);
     }
 
     const button = $("airport-go");

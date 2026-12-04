@@ -266,7 +266,7 @@ export function fetchDetails(flightId, { force = false } = {}) {
 }
 
 /**
- * Coordinates of an airport from its IATA / ICAO code ("JED", "OEJN").
+ * Coordinates of an airport from its IATA / ICAO code ("ATL", "KATL").
  *
  * @param {string} code
  * @returns {Promise<{iata: string|null, icao: string|null, name: string|null,
