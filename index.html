@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!--
+  Tiny Airspace - dashboard (home page).
+
+  Here you schedule the flights you want to follow (a family member's flight,
+  for example), watch their status and open the live map. The map itself is
+  map.html. Markup only: styling is dashboard.css, behaviour is
+  js/dashboard/dashboard.js.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiny Airspace</title>
+  <link rel="stylesheet" href="/dashboard.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Tiny Airspace home">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+        <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" />
+      </svg>
+      <span>Tiny Airspace</span>
+    </a>
+
+    <span id="connection" class="connection" role="status" hidden></span>
+
+    <a class="button primary" id="open-map" href="/map.html">
+      Open live map
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+    </a>
+  </header>
+
+  <main class="layout">
+
+    <!-- Left column: add a flight + the list -->
+    <section class="side">
+
+      <form id="add-form" class="card" autocomplete="off" novalidate>
+        <h2>Track a flight</h2>
+        <p class="hint">
+          Tracking starts 30 minutes before departure and follows the flight until it is parked at the gate.
+        </p>
+
+        <label class="field">
+          <span>Passenger name</span>
+          <input id="f-name" name="name" type="text" maxlength="60" placeholder="e.g. Ahmed" required />
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Flight code</span>
+            <input id="f-code" name="flightCode" type="text" maxlength="10" placeholder="SV705" spellcheck="false" required />
+          </label>
+          <label class="field">
+            <span>From airport</span>
+            <input id="f-airport" name="airport" type="text" maxlength="4" placeholder="JED" spellcheck="false" required />
+          </label>
+        </div>
+        <p id="airport-note" class="note" role="status"></p>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Departure date</span>
+            <input id="f-date" name="date" type="date" required />
+          </label>
+          <label class="field">
+            <span>Departure time</span>
+            <input id="f-time" name="time" type="time" required />
+          </label>
+        </div>
+        <p id="zone-note" class="note">Time of day at the departure airport.</p>
+
+        <p id="form-error" class="note error" role="alert"></p>
+
+        <button id="add-button" class="button primary wide" type="submit">Start tracking</button>
+
+        <p class="hint small">
+          Use the flight number from the ticket (SV705). Booking references (PNR) cannot be used:
+          airlines do not publish them.
+        </p>
+      </form>
+
+      <section class="card" aria-labelledby="list-title">
+        <h2 id="list-title">Your flights <span id="flight-count" class="count"></span></h2>
+        <ul id="flight-list" class="flight-list"></ul>
+        <p id="list-empty" class="empty">No flights yet. Add one above.</p>
+      </section>
+    </section>
+
+    <!-- Right column: the selected flight -->
+    <section class="main" id="detail" aria-live="polite">
+      <div class="card empty-detail" id="detail-empty">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="currentColor" aria-hidden="true">
+          <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" />
+        </svg>
+        <h2>Nothing selected</h2>
+        <p>Schedule a flight to follow it here, with its log, arrival time and a map that follows the plane.</p>
+      </div>
+      <div id="detail-content" hidden></div>
+    </section>
+
+  </main>
+
+  <script type="module" src="/js/dashboard/dashboard.js"></script>
+</body>
+</html>

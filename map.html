@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<!--
+  Tiny Airspace - the live map page (the dashboard is index.html).
+
+    /map.html                 the normal live map
+    /map.html?track=<id>      the map following a scheduled flight (js/tracked.js)
+
+  This file only contains the markup. Everything else lives in:
+    style.css      all styling
+    js/main.js     application entry point (ES module; imports the rest)
+  See README.md for a tour of the code.
+
+  The page must be opened through the server (npm start ->
+  http://localhost:3000/map.html); opening this file directly from disk does not work
+  because it needs /api/* and /models/*.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Tiny Airspace</title>
+
+  <!-- MapLibre GL JS: the map. Exposes the global `maplibregl`. -->
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+
+  <!--
+    three.js (3D rendering) and its GLTFLoader are ES modules. The import map
+    lets the code say `import ... from "three"` and
+    `from "three/addons/..."`.
+  -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.159.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+
+  <!-- The map fills the window -->
+  <div id="map"></div>
+
+  <!-- Ring drawn around the clicked aircraft (moved by js/ui.js) -->
+  <div id="selection-ring" hidden></div>
+
+  <!-- Settings panel (top left). Minimise with its "-" button or the gear
+       button in the top-right control column (both wired up in js/ui.js). -->
+  <div id="ui-panel">
+    <header class="panel-head">
+      <h1>
+        Settings
+        <span class="live-dot"></span>
+      </h1>
+      <button id="panel-minimize" class="icon-button" type="button" aria-label="Minimise settings" title="Minimise">&minus;</button>
+    </header>
+
+    <div id="panel-body">
+      <p class="hide-when-tracked">Live FlightRadar24 traffic · click a plane for details</p>
+
+      <input
+        id="filter-input"
+        class="hide-when-tracked"
+        type="text"
+        placeholder="Filter: callsign, airline, type, airport..."
+        autocomplete="off"
+      />
+
+      <!-- Camera angles: only while a plane is being followed (js/ui.js, initFollowControls) -->
+      <section id="camera-section" class="settings-group camera-group" aria-labelledby="camera-title" hidden>
+        <h2 id="camera-title">Camera</h2>
+        <div id="camera-modes" class="segmented camera-modes" role="group" aria-label="Camera angle"></div>
+      </section>
+
+      <!-- Base map switcher (wired up in js/ui.js, initPanel) -->
+      <div class="control" role="group" aria-label="Map type">
+        <span>Map</span>
+        <div class="segmented">
+          <button type="button" id="map-street" data-map="street">Street</button>
+          <button type="button" id="map-satellite" data-map="satellite">Satellite</button>
+        </div>
+      </div>
+
+      <label class="control">
+        <span>Plane size</span>
+        <input id="size-slider" type="range" min="1" max="20" step="0.5" value="4" />
+        <output id="size-value">×4</output>
+      </label>
+
+      <label class="control check" id="labels-control">
+        <input id="labels-toggle" type="checkbox" />
+        <span>Show place names</span>
+      </label>
+
+      <!-- Where the aircraft search is centred (js/ui.js, initLocation) -->
+      <section class="settings-group hide-when-tracked" aria-labelledby="location-title">
+        <h2 id="location-title">Location</h2>
+
+        <p id="location-lock" class="note" hidden>
+          Locked while following a plane: the search is centred on it.
+        </p>
+
+        <fieldset id="location-fieldset">
+          <form id="airport-form" class="row" autocomplete="off">
+            <input
+              id="airport-input"
+              type="text"
+              maxlength="4"
+              placeholder="Airport code, e.g. JED"
+              aria-label="Airport code (IATA or ICAO)"
+              spellcheck="false"
+            />
+            <button id="airport-go" type="submit">Go</button>
+          </form>
+
+          <form id="coords-form" class="row" autocomplete="off">
+            <label>
+              <span>Lat</span>
+              <input id="lat-input" type="number" step="any" min="-90" max="90" required />
+            </label>
+            <label>
+              <span>Lon</span>
+              <input id="lon-input" type="number" step="any" min="-180" max="180" required />
+            </label>
+            <button id="coords-go" type="submit">Go</button>
+          </form>
+        </fieldset>
+
+        <label class="control">
+          <span>Range</span>
+          <input id="radius-slider" type="range" min="5" max="250" step="5" value="60" />
+          <output id="radius-value">60 nm</output>
+        </label>
+
+        <div id="location-note" class="note" role="status"></div>
+      </section>
+
+      <div class="stats">
+        <span id="plane-count">Tracking: 0 aircraft</span>
+        <span id="status-text">Connecting...</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flight bar, shown while a plane is being followed (js/ui.js, renderFlightBar) -->
+  <div id="flight-bar" hidden>
+    <div id="fb-who" class="fb-who" hidden>
+      <b id="fb-name"></b>
+      <span id="fb-phase" class="fb-phase"></span>
+    </div>
+    <dl class="fb-stats">
+      <div><dt>Speed</dt><dd id="fb-speed">—</dd></div>
+      <div><dt>Departure</dt><dd id="fb-departure">—</dd></div>
+      <div><dt>Arrival</dt><dd id="fb-arrival">—</dd></div>
+      <div><dt>Est. arrival</dt><dd id="fb-eta">—</dd></div>
+    </dl>
+    <button id="camera-stop" type="button">Stop following</button>
+  </div>
+
+  <!-- Info card for the clicked aircraft (filled by js/ui.js) -->
+  <aside id="info-card" hidden>
+    <div class="card-buttons">
+      <button id="info-minimize" class="icon-button" type="button" aria-label="Minimise" title="Minimise">&minus;</button>
+      <button id="info-close" class="icon-button" type="button" aria-label="Close" title="Close">×</button>
+    </div>
+
+    <header>
+      <div id="info-callsign">—</div>
+      <div id="info-subtitle"></div>
+    </header>
+
+    <div class="route">
+      <div class="airport">
+        <b id="route-from">—</b>
+        <span id="route-from-name"></span>
+      </div>
+      <div class="route-arrow">✈</div>
+      <div class="airport">
+        <b id="route-to">—</b>
+        <span id="route-to-name"></span>
+      </div>
+    </div>
+
+    <div id="info-status"></div>
+
+    <dl id="info-grid"></dl>
+
+    <a id="photo-link" target="_blank" rel="noopener noreferrer" hidden>
+      <img id="photo" alt="Photo of the aircraft" referrerpolicy="no-referrer" />
+    </a>
+    <div id="photo-credit" hidden></div>
+
+    <div id="info-note"></div>
+
+    <button id="info-follow" type="button" aria-pressed="false">Follow</button>
+  </aside>
+
+  <script type="module" src="/js/main.js"></script>
+
+</body>
+</html>

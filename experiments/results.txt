@@ -1,0 +1,382 @@
+Found 381 flights in Saudi Arabia:
+NIA128 | JED -> CAI | Alt: 32025ft
+MSC454 | JED -> LXR | Alt: 34000ft
+BRD1 | TLV ->  | Alt: 0ft
+ELY2373 | TLV -> BER | Alt: 0ft
+ELY284 | FCO -> TLV | Alt: 0ft
+AIZ418 | TBS -> TLV | Alt: 0ft
+ISR725 | TLV -> BUD | Alt: 0ft
+ISR723 | TLV -> SOF | Alt: 0ft
+HFA406 | ETM -> TLV | Alt: 200ft
+FDB1125 | DXB -> TLV | Alt: 2300ft
+ISR046 | ETM -> TLV | Alt: 0ft
+QTR73C | DOH -> CAI | Alt: 37975ft
+VIR385 | MLE -> LHR | Alt: 37975ft
+AFR934 | CDG -> TNR | Alt: 35000ft
+RJA034 | MST -> AMM | Alt: 11750ft
+DSB301 | DMM -> AMM | Alt: 0ft
+TEST | AMM ->  | Alt: 0ft
+RJA614 | AMM -> DXB | Alt: 0ft
+VPCYP | SHJ ->  | Alt: 42975ft
+AFR874 | CDG -> JRO | Alt: 39000ft
+ETH449 | TLV -> ADD | Alt: 28425ft
+KAC563 | KWI -> AMM | Alt: 6575ft
+ASY931 | BAH ->  | Alt: 16000ft
+ABY625 | CAI -> SHJ | Alt: 37000ft
+SVA1554 | NUM -> JED | Alt: 30950ft
+RJA670 | AMM -> BAH | Alt: 22525ft
+AIZ592 | BKK -> TLV | Alt: 40000ft
+MSR671 | CAI -> JED | Alt: 35000ft
+MSC456 | JED -> ATZ | Alt: 34025ft
+SVA144 | CDG -> RUH | Alt: 33000ft
+OMS315 | MCT -> SPX | Alt: 33950ft
+NMA431 | SVX -> HRG | Alt: 34000ft
+NIA140 | HAS -> CAI | Alt: 36000ft
+VPCCC | DWC ->  | Alt: 32000ft
+ETH419 | TLV -> ADD | Alt: 35000ft
+SVA411 | JED -> ALY | Alt: 32000ft
+SVA303 | JED -> CAI | Alt: 34000ft
+A319 |  ->  | Alt: 38000ft
+GL5T |  ->  | Alt: 44975ft
+MSC439 | CAI -> TIF | Alt: 29650ft
+KNE270 | CAI -> RUH | Alt: 32925ft
+QTR1435 | DOH -> ALG | Alt: 38000ft
+TQQ208 | KRT -> DMM | Alt: 39000ft
+SVA1581 | JED -> YNB | Alt: 18000ft
+KNE588 | SPX -> JED | Alt: 17925ft
+HZA4 | AHB ->  | Alt: 11025ft
+ETH722 | ADD -> IST | Alt: 35000ft
+DAH483 | JED -> OGX | Alt: 15325ft
+AUV2208 | MED -> AZN | Alt: 32000ft
+THY118 | IST -> MED | Alt: 35000ft
+TKJ1570 | MED -> ESB | Alt: 38000ft
+KNE592 | DAM -> JED | Alt: 34950ft
+GFA018 | CDG -> BAH | Alt: 35000ft
+MEA368 | BEY -> JED | Alt: 33025ft
+SVA1382 | JED -> AJF | Alt: 34000ft
+KLM515 | AMS -> ZNZ | Alt: 37975ft
+RJA730 | AMM -> RUH | Alt: 33025ft
+SVA261 | JED -> IST | Alt: 2275ft
+SIF722 | MUX -> JED | Alt: 0ft
+SVA129 | JED -> MAN | Alt: 0ft
+KNE405 | DMM -> JED | Alt: 0ft
+KNE556 | SAW -> JED | Alt: 0ft
+FAD125 | RUH -> JED | Alt: 675ft
+KNE800 | DAM -> MED | Alt: 31000ft
+SVA1039 | RUH -> JED | Alt: 2475ft
+MEA428 | BEY -> DXB | Alt: 38975ft
+N655ND |  ->  | Alt: 7400ft
+SVA1233 | RAE -> JED | Alt: 2975ft
+JZR178 | DAM -> KWI | Alt: 33425ft
+FAD9273 | TMJ -> MED | Alt: 30025ft
+SVA738 | JED -> LHE | Alt: 10825ft
+SVA1925 | WAE -> JED | Alt: 22000ft
+MEA442 | BEY -> DMM | Alt: 35025ft
+AUV178 | JED -> NMA | Alt: 32000ft
+SVA571 | AUH -> JED | Alt: 10050ft
+FYC802 | JED -> DAM | Alt: 24125ft
+IAW603 | KIK -> MED | Alt: 0ft
+MSC485 | ALY -> MED | Alt: 3025ft
+MFX331 | TAS -> MED | Alt: 14075ft
+NMA370 | CAI -> MED | Alt: 5850ft
+SVA1460 | MED -> RUH | Alt: 9400ft
+KNE951 | NMA -> MED | Alt: 9025ft
+NIA252 | RUH -> CAI | Alt: 34000ft
+KNE416 | JED -> DMM | Alt: 23425ft
+KNE033 | RUH -> JED | Alt: 20450ft
+SVA821 | CGK -> MED | Alt: 12775ft
+GFA002 | LHR -> BAH | Alt: 39000ft
+JZR741 | KWI -> SPX | Alt: 36000ft
+QTR1249 | JED -> DOH | Alt: 29150ft
+FDB898 | MED -> DXB | Alt: 16100ft
+OMS328 | BEY -> MCT | Alt: 36075ft
+GFA177 | BAH -> MED | Alt: 21225ft
+ABY685 | ATH -> SHJ | Alt: 37025ft
+SVA418 | CAI -> ELQ | Alt: 33025ft
+SVA809 | DAC -> JED | Alt: 27975ft
+KNE299 | RUH -> IST | Alt: 34000ft
+GIA975 | JED ->  | Alt: 23425ft
+QTR6B | DOH -> CAI | Alt: 40000ft
+ETD81C | LHR -> AUH | Alt: 39000ft
+SVA547 | DOH -> JED | Alt: 29350ft
+MSR913 | DXB -> CAI | Alt: 38000ft
+GLF4 |  ->  | Alt: 31000ft
+RJA640 | AMM -> KWI | Alt: 33000ft
+OMS274 | MED -> MCT | Alt: 29125ft
+SVA730 | JED -> ISB | Alt: 35000ft
+GFA022 | MXP -> BAH | Alt: 33025ft
+QTR30C | LHR -> DOH | Alt: 41000ft
+FDB760 | AYT -> DXB | Alt: 41000ft
+KAC785 | KWI -> JED | Alt: 36000ft
+QTR1229 | HAS -> DOH | Alt: 9425ft
+IGO45V | ATH -> DEL | Alt: 35000ft
+SVA1122 | JED -> DMM | Alt: 33000ft
+ABY176 | MED -> SHJ | Alt: 30275ft
+QTR400 | DOH -> AMM | Alt: 33975ft
+CLX4324 | LUX -> MCT | Alt: 37000ft
+DSB008 | JED -> DMM | Alt: 32950ft
+QTR4H | DOH -> BEY | Alt: 39975ft
+SVA1041 | RUH -> JED | Alt: 32000ft
+KNE378 | DAM -> RUH | Alt: 32975ft
+SVA313 | RUH -> CAI | Alt: 36000ft
+ETD9SM | ATL -> AUH | Alt: 39000ft
+JZR711 | KWI -> HMB | Alt: 34000ft
+SVA1568 | RSI -> RUH | Alt: 35000ft
+FAD402 | ELQ -> JED | Alt: 24450ft
+MSR930 | CAI -> MCT | Alt: 37000ft
+GFA86F | MUC -> BAH | Alt: 33025ft
+OMS294 | AHB -> MCT | Alt: 19000ft
+ETD87A | LIS -> AUH | Alt: 37000ft
+DHX160 | BAH -> BEY | Alt: 36000ft
+BOX715 | DXB -> LEJ | Alt: 34000ft
+QTR1176 | DOH -> MED | Alt: 31975ft
+ETD3XA | DUB -> AUH | Alt: 35000ft
+ABY148 | JED -> SHJ | Alt: 35000ft
+KNE705 | DMM -> MED | Alt: 36000ft
+UAE74W | LGW -> DXB | Alt: 39000ft
+QTR8159 | DOH -> LGG | Alt: 32000ft
+AIC57E | DEL -> LHR | Alt: 37975ft
+FDB2RG | OTP -> DXB | Alt: 37000ft
+ETD8NY | JFK -> AUH | Alt: 39000ft
+KNE090 | AHB -> RUH | Alt: 29025ft
+SVA1115 | DMM -> JED | Alt: 32000ft
+ETD9XU | MAN -> AUH | Alt: 35000ft
+QTR330 | LGW -> DOH | Alt: 40975ft
+KNE271 | RUH -> CAI | Alt: 30525ft
+DHX752 | BAH -> MXP | Alt: 30000ft
+FDB1082 | TLV -> DXB | Alt: 35000ft
+SIF704 | PEW -> JED | Alt: 35975ft
+KNE738 | AHB -> DMM | Alt: 31000ft
+DHX712 | BAH -> IST | Alt: 36000ft
+KNE711 | DMM -> TIF | Alt: 36025ft
+UAE41P | SFO -> DXB | Alt: 39000ft
+B737 |  ->  | Alt: 39000ft
+B738 |  ->  | Alt: 33975ft
+KNE037 | RUH -> JED | Alt: 11175ft
+MEA418 | BEY -> AUH | Alt: 32975ft
+IGO061 | BOM -> JED | Alt: 32000ft
+AIROPS10 | RUH ->  | Alt: 0ft
+KNE209 | RUH -> DXB | Alt: 3350ft
+UAE69 | DXB -> LGW | Alt: 38000ft
+AIROPS05 | RUH ->  | Alt: 0ft
+FAD1828 | LKO -> MED | Alt: 36000ft
+UAE9931 | DWC -> LOS | Alt: 30000ft
+THY6103 | BLR -> IST | Alt: 38000ft
+QTR34H | LHR -> DOH | Alt: 41000ft
+SVA807 | DAC -> DMM | Alt: 34000ft
+KAC158 | SAW -> KWI | Alt: 17000ft
+ABY336 | AMM -> SHJ | Alt: 36975ft
+QTR2T | MAN -> DOH | Alt: 39000ft
+SVA501 | KWI -> JED | Alt: 18775ft
+ETD134 | DUS -> AUH | Alt: 35000ft
+FAD310 | DMM -> JED | Alt: 32025ft
+OMA684 | RUH -> MCT | Alt: 26500ft
+MEA436 | BEY -> DOH | Alt: 32950ft
+MSR915 | AUH -> CAI | Alt: 32000ft
+GFA168 | RUH -> BAH | Alt: 17000ft
+NIA232 | DMM -> CAI | Alt: 30975ft
+ABY240 | SHJ -> MUC | Alt: 36000ft
+JZR703 | KWI -> ATZ | Alt: 10350ft
+KAC541 | KWI -> CAI | Alt: 3050ft
+NIA262 | KWI -> CAI | Alt: 0ft
+QTR8729 | KWI ->  | Alt: 0ft
+MEA405 | KWI -> BEY | Alt: 0ft
+JZR131 | KWI -> AUH | Alt: 0ft
+UAE858 | KWI -> DXB | Alt: 0ft
+JZR102 | BAH -> KWI | Alt: 1075ft
+SVA1154 | RUH -> DMM | Alt: 17000ft
+JZR602 | GYD -> KWI | Alt: 2125ft
+KAC156 | IST -> KWI | Alt: 3675ft
+GFA16U | FRA -> BAH | Alt: 23725ft
+AEE959 | DXB -> ATH | Alt: 38000ft
+ABY367 | BGW -> SHJ | Alt: 37000ft
+JZR306 | SAW -> KWI | Alt: 9850ft
+KNE518 | AUH -> JED | Alt: 34000ft
+KAC620 | DOH -> KWI | Alt: 6650ft
+QSM1217 | ABD -> THR | Alt: 5800ft
+UAE2VL | IAH -> DXB | Alt: 41000ft
+UAE9GR | LAX -> DXB | Alt: 39000ft
+FDB9GN | KWI -> DXB | Alt: 18450ft
+GFA185 | BAH -> ELQ | Alt: 32000ft
+IRC3736 | MHD ->  | Alt: 9475ft
+ADY022 | AUH -> KWI | Alt: 10800ft
+ETD26W | MAD -> AUH | Alt: 37000ft
+KNE420 | JED -> DMM | Alt: 16000ft
+CFG2548 | FRA -> AUH | Alt: 39000ft
+GFA142 | CMN -> BAH | Alt: 19600ft
+GIA992 | CGK -> JED | Alt: 36000ft
+UAE2W | AMS -> DXB | Alt: 37000ft
+ADY032 | AUH -> AMM | Alt: 36000ft
+SVA801 | MUX -> JED | Alt: 34000ft
+FDB2EZ | DXB -> VKO | Alt: 34000ft
+FDB3DK | EBL -> DXB | Alt: 39000ft
+UAE7CN | LHR -> DXB | Alt: 41000ft
+FAD488 | NUM -> DMM | Alt: 9675ft
+SJX102 | PRG -> TPE | Alt: 37000ft
+SMR125 | DYU -> JED | Alt: 36000ft
+LSI327 | MXP -> DWC | Alt: 37000ft
+FDB746 | TIA -> DXB | Alt: 41000ft
+FDB3CF | DXB -> PRG | Alt: 38000ft
+QTR1366 | JNB -> DOH | Alt: 39000ft
+QTR1154 | DOH -> DMM | Alt: 0ft
+B738 |  ->  | Alt: 0ft
+IGO067 | HYD -> JED | Alt: 36000ft
+GFA184 | JED -> BAH | Alt: 11600ft
+GA6C |  ->  | Alt: 45000ft
+AIC84A | LHR -> DEL | Alt: 39000ft
+UAE4AJ | DXB -> IST | Alt: 40000ft
+ETD79H | CMN -> AUH | Alt: 37000ft
+RXI243 | RUH -> DXB | Alt: 34975ft
+FDB926 | HAS -> DXB | Alt: 33025ft
+QTR104 | LHR -> DOH | Alt: 37000ft
+PIA148 | DMM -> LHE | Alt: 13900ft
+QTR204 | ATH -> DOH | Alt: 34975ft
+ETD99P | MUC -> AUH | Alt: 39000ft
+KAC283 | KWI -> DAC | Alt: 33000ft
+KNE527 | JED -> BAH | Alt: 0ft
+ETD9TK | CAI -> AUH | Alt: 33000ft
+QTR79F | DUB -> DOH | Alt: 32975ft
+OMA694 | DMM -> MCT | Alt: 17000ft
+ABY292 | TBS -> SHJ | Alt: 39025ft
+ETD98V | BRU -> AUH | Alt: 39000ft
+ETD36V | MXP -> AUH | Alt: 34975ft
+UAE25K | CDG -> DXB | Alt: 41000ft
+PA31 |  ->  | Alt: 12000ft
+CHZ4996 | DWC -> CDG | Alt: 30000ft
+FDB953 | DXB -> KZN | Alt: 34000ft
+QTR21Y | LOS -> DOH | Alt: 31000ft
+ABY103 | SHJ -> BAH | Alt: 11300ft
+CFG552 | BER -> AUH | Alt: 37000ft
+UAE6AQ | MAN -> DXB | Alt: 41000ft
+UAE166 | DUB -> DXB | Alt: 37000ft
+ETD9GL | ZRH -> AUH | Alt: 34975ft
+FDB868 | DMM -> DXB | Alt: 27025ft
+ETD11K | CDG -> AUH | Alt: 37000ft
+QTR53W | YUL -> DOH | Alt: 20475ft
+A7GQE |  ->  | Alt: 0ft
+OPS2 | DIA ->  | Alt: 0ft
+CYP107 | DXB -> LCA | Alt: 36000ft
+AGL7 | DOH ->  | Alt: 0ft
+ | DOH ->  | Alt: 0ft
+QTR78R | DOH -> LHR | Alt: 0ft
+OPS9 | DOH ->  | Alt: 0ft
+OPS11 | DOH ->  | Alt: 0ft
+OPS21 | DOH ->  | Alt: 0ft
+ | DOH ->  | Alt: 0ft
+ETD19D | DOH -> AUH | Alt: 0ft
+ETD112 | BCN -> AUH | Alt: 40975ft
+QTR264 | WAW -> DOH | Alt: 3050ft
+MNB6301 | DWC -> IST | Alt: 38000ft
+ETD611 | AUH -> JED | Alt: 34025ft
+ETD160 | WAW -> AUH | Alt: 33125ft
+QTR41L | LHR -> DOH | Alt: 3450ft
+QTR036 | BHX -> DOH | Alt: 13450ft
+SWR154 | ZRH -> BOM | Alt: 35000ft
+ABY167 | SHJ -> DMM | Alt: 22125ft
+GIA991 | JED -> CGK | Alt: 33000ft
+OMA698 | TIF -> MCT | Alt: 37000ft
+VJH624 | BAH ->  | Alt: 24150ft
+RXI870 | CGK -> RUH | Alt: 36000ft
+ETD4EA | CPH -> AUH | Alt: 28275ft
+7408 | SYZ ->  | Alt: 11950ft
+FDB4YF | SAW -> DXB | Alt: 39000ft
+ADY017 | AUH -> BAH | Alt: 24000ft
+FKH7703 | NMA -> MED | Alt: 34025ft
+VTLTS | RUH ->  | Alt: 41000ft
+TVR4711 | DMM -> HKG | Alt: 37000ft
+UAE238 | BOS -> DXB | Alt: 33000ft
+ABY322 | IST -> SHJ | Alt: 32025ft
+PYA2304 |  ->  | Alt: 26975ft
+FDB733 | DXB -> GYD | Alt: 31950ft
+QTR8404 | DOH -> HKG | Alt: 24725ft
+GLF6 |  ->  | Alt: 45000ft
+SGA2589 | BAH ->  | Alt: 34200ft
+ETD51M | IST -> AUH | Alt: 20325ft
+ETD608 | TLV -> AUH | Alt: 15975ft
+ETD854 | LED -> AUH | Alt: 15675ft
+ADY383 | AUH -> SPX | Alt: 27775ft
+ETD5HJ | GVA -> AUH | Alt: 14700ft
+IGO1315 | HYD -> DOH | Alt: 33575ft
+PIA244 | DMM -> SKT | Alt: 32900ft
+KNE658 | MCT -> JED | Alt: 32000ft
+MAS158 | KUL -> MED | Alt: 38000ft
+ETD44 | AMS -> AUH | Alt: 12000ft
+SVA589 | DXB -> JED | Alt: 26975ft
+SVA799 | DAC -> MED | Alt: 36000ft
+ETD842 | SVO -> AUH | Alt: 8700ft
+ | SLL ->  | Alt: 0ft
+ | SLL ->  | Alt: 0ft
+UAE220 | MCO -> DXB | Alt: 20025ft
+ABY392 | SHJ -> SLL | Alt: 475ft
+SVA550 | MED -> DXB | Alt: 33000ft
+ABY735 | NBO -> SHJ | Alt: 37000ft
+ABY132 | SHJ -> DOH | Alt: 20000ft
+FDB4GT | NJF -> DXB | Alt: 21450ft
+MSR905 | CAI -> DXB | Alt: 35000ft
+SVA555 | DXB -> RUH | Alt: 26000ft
+ETD60K | TUN -> AUH | Alt: 2850ft
+ETD1QN | VIE -> AUH | Alt: 1850ft
+ETD215 | DEL -> AUH | Alt: 3950ft
+ETD12G | COK -> AUH | Alt: 425ft
+ETD237 | BLR -> AUH | Alt: 0ft
+ | AUH ->  | Alt: 0ft
+AXB890 | AUH -> HYD | Alt: 0ft
+ | AUH ->  | Alt: 0ft
+AXB552 | AUH -> TRV | Alt: 0ft
+ | AUH ->  | Alt: 0ft
+ | AUH ->  | Alt: 0ft
+ETD632 | MED -> AUH | Alt: 0ft
+ETD858 | AER -> AUH | Alt: 0ft
+LDR07 | AUH ->  | Alt: 0ft
+ | AUH ->  | Alt: 0ft
+ | AUH ->  | Alt: 0ft
+FDB4SH | DXB -> KUF | Alt: 20500ft
+ | AUH ->  | Alt: 0ft
+AKJ588 | MAA -> AUH | Alt: 0ft
+ETD4SR | BAH -> AUH | Alt: 0ft
+ | AUH ->  | Alt: 0ft
+ | AUH ->  | Alt: 0ft
+ | AUH ->  | Alt: 0ft
+ADY431 | AUH -> CAI | Alt: 2150ft
+ETD417 | HKT -> AUH | Alt: 8825ft
+FDB1PL | DXB -> DOH | Alt: 17825ft
+ETD78G | FCO -> AUH | Alt: 9100ft
+EWG80M | DXB -> BER | Alt: 20775ft
+UAE102 | MXP -> DXB | Alt: 10100ft
+ETD616 | JED -> AUH | Alt: 31600ft
+UAE5WR | ORD -> DXB | Alt: 5550ft
+ETD203 | BOM -> AUH | Alt: 11450ft
+IAW444 | DEL -> BGW | Alt: 36000ft
+ABY192 | TUU -> SHJ | Alt: 8250ft
+KNE207 | DMM -> DXB | Alt: 3700ft
+UAE9801 | KIX -> DWC | Alt: 75ft
+ETD8JZ | PRG -> AUH | Alt: 34975ft
+GWC2 | AUH ->  | Alt: 1650ft
+HZA22 | RUH ->  | Alt: 23000ft
+OMA623 | MCT -> DXB | Alt: 1025ft
+DU202 |  ->  | Alt: 975ft
+UAE724 | ADD -> DXB | Alt: 41000ft
+FDB41X | DXB -> OTP | Alt: 0ft
+OP29 | DXB ->  | Alt: 0ft
+SW12 | DXB ->  | Alt: 0ft
+FDB5YM | DOH -> DXB | Alt: 0ft
+IGO1477 | AMD -> DXB | Alt: 0ft
+OP35 | DXB ->  | Alt: 0ft
+IGO1454 | DXB -> BOM | Alt: 0ft
+GLF4 |  ->  | Alt: 0ft
+APLCL | DXB ->  | Alt: 0ft
+UAE93Q | SEA -> DXB | Alt: 0ft
+UAE44 | FRA -> DXB | Alt: 0ft
+AXB225 | LKO -> DXB | Alt: 0ft
+GO2 | DXB ->  | Alt: 0ft
+GO4 | DXB ->  | Alt: 0ft
+SW13 | DXB ->  | Alt: 0ft
+FDB14Q | DXB -> BEG | Alt: 4375ft
+PBD991 | VKO -> DWC | Alt: 4050ft
+PIA245 | ISB -> DMM | Alt: 36000ft
+OMS245 | MCT -> SHJ | Alt: 3550ft
+OMA909 | MCT -> SLL | Alt: 33950ft
+IGO78Y | DEL -> DOH | Alt: 34000ft
+ETD405 | BKK -> AUH | Alt: 18475ft
+ETH603 | DXB -> ADD | Alt: 23200ft
+FALCON05 |  ->  | Alt: 975ft

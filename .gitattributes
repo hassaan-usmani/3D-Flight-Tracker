@@ -1,0 +1,11 @@
+# Text files get LF in the repository and are not rewritten on checkout.
+* text=auto eol=lf
+
+# The shell fixture the tests run must keep LF endings even on Windows.
+*.sh text eol=lf
+
+# 3D models: never touch their bytes (a rewritten line ending breaks them).
+models/** -text
+*.glb binary
+*.png binary
+*.jpg binary

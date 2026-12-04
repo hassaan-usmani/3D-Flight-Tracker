@@ -1,0 +1,33 @@
+{
+  "name": "tiny-airspace",
+  "version": "1.0.0",
+  "description": "Live 3D flight tracker (FlightRadar24 data, satellite map, real aircraft models) with a planner that follows a scheduled flight until it parks",
+  "private": true,
+  "license": "MIT",
+  "author": "Hassaan Usmani",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "doctor": "node scripts/doctor.js",
+    "start": "node server.js",
+    "test": "node --test",
+    "convert-models": "node tools/convert-models.js"
+  },
+  "keywords": [
+    "flight-tracker",
+    "flightradar24",
+    "maplibre",
+    "threejs",
+    "3d"
+  ],
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "gltf-pipeline": "^4.3.1"
+  }
+}

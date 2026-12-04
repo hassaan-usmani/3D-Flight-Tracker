@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<!--
+  Developer tool: model orientation analyser / contact sheet.
+  Open http://localhost:3000/tools/analyse-models.html
+
+  The aircraft models were made by different people, so their "up" and "nose"
+  axes differ. For every model this page
+    1. loads it and bakes all node transforms into world-space vertices,
+    2. guesses  up axis (smallest extent), span axis (the mirror-symmetry
+       axis), nose direction (the end WITHOUT the tall tail fin) and up sign,
+    3. draws every model in the guessed canonical pose (nose = +Z, up = +Y)
+       so you can eyeball whether the guess is right,
+    4. exposes the result as window.RESULTS (JSON).
+
+  Result for the 40 bundled models: they ALL use the same convention
+  (+Y up, nose towards -Z, wings along X, units = metres, real size), which is
+  what js/models.js and js/layer.js assume. Re-run this page after adding a
+  model; if it reports a different "up"/"nose" the new model needs a rotation.
+  Append ?view=side for the side-on sheet. Append ?only=a320,b738 to filter.
+-->
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Model analyser</title>
+  <style>
+    body { margin: 0; background: #223; color: #fff; font: 11px monospace; }
+    canvas { display: block; }
+    #labels { position: absolute; inset: 0; pointer-events: none; }
+    .lab { position: absolute; background: rgba(0,0,0,.55); padding: 1px 3px; font-size: 9px; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.159.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.159.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="labels"></div>
+<script type="module">
+  import * as THREE from "three";
+  import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+  const params = new URLSearchParams(location.search);
+  const view = params.get("view") || "top";
+  const only = params.get("only");
+
+  const keys = (await (await fetch("/api/models")).json())
+    .filter((k) => !only || only.split(",").includes(k));
+
+  const loader = new GLTFLoader();
+  const RESULTS = {};
+  window.RESULTS = RESULTS;
+
+  const AX = ["x", "y", "z"];
+
+  // ---- collect world-space vertices (and triangle centroids) ----
+  function worldPoints(scene) {
+    scene.updateMatrixWorld(true);
+    const pts = [];
+    const v = new THREE.Vector3();
+    scene.traverse((o) => {
+      if (!o.isMesh) return;
+      const pos = o.geometry.attributes.position;
+      const idx = o.geometry.index;
+      const get = (i, out) => out.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld);
+      const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+      const triCount = idx ? idx.count / 3 : pos.count / 3;
+      for (let t = 0; t < triCount; t++) {
+        const i0 = idx ? idx.getX(t * 3) : t * 3;
+        const i1 = idx ? idx.getX(t * 3 + 1) : t * 3 + 1;
+        const i2 = idx ? idx.getX(t * 3 + 2) : t * 3 + 2;
+        get(i0, a); get(i1, b); get(i2, c);
+        pts.push(a.toArray(), b.toArray(), c.toArray(),
+          [(a.x + b.x + c.x) / 3, (a.y + b.y + c.y) / 3, (a.z + b.z + c.z) / 3]);
+      }
+    });
+    return pts;
+  }
+
+  function bounds(pts) {
+    const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+    for (const p of pts) for (let i = 0; i < 3; i++) {
+      if (p[i] < mn[i]) mn[i] = p[i];
+      if (p[i] > mx[i]) mx[i] = p[i];
+    }
+    return { mn, mx, size: mn.map((m, i) => mx[i] - m) };
+  }
+
+  // robust bounds: ignore the outer 0.2 % so a stray vertex doesn't win
+  function robustBounds(pts) {
+    const lo = [], hi = [];
+    for (let i = 0; i < 3; i++) {
+      const arr = Float32Array.from(pts, (p) => p[i]).sort();
+      lo.push(arr[Math.floor(arr.length * 0.002)]);
+      hi.push(arr[Math.floor(arr.length * 0.998)]);
+    }
+    return { mn: lo, mx: hi, size: hi.map((h, i) => h - lo[i]) };
+  }
+
+  // voxel mirror asymmetry about the bbox centre along `axis`
+  function asymmetry(pts, b, axis) {
+    const N = 40;
+    const occ = new Set();
+    const key = (c) => c[0] + N * (c[1] + N * c[2]);
+    const cell = (p) => p.map((v, i) =>
+      Math.min(N - 1, Math.max(0, Math.floor(((v - b.mn[i]) / (b.size[i] || 1)) * N))));
+    for (const p of pts) occ.add(key(cell(p)));
+    let miss = 0;
+    for (const k of occ) {
+      const c = [k % N, Math.floor(k / N) % N, Math.floor(k / (N * N))];
+      c[axis] = N - 1 - c[axis];
+      if (!occ.has(key(c))) miss++;
+    }
+    return miss / occ.size;
+  }
+
+  function analyse(scene) {
+    const pts = worldPoints(scene);
+    const rb = robustBounds(pts);
+    const full = bounds(pts);
+
+    // vertical axis = smallest robust extent
+    const order = [0, 1, 2].sort((a, b) => rb.size[a] - rb.size[b]);
+    const up = order[0];
+    const horiz = [0, 1, 2].filter((a) => a !== up);
+
+    // span axis = the one with the lower mirror asymmetry
+    const asym = horiz.map((a) => asymmetry(pts, rb, a));
+    const span = asym[0] <= asym[1] ? horiz[0] : horiz[1];
+    const length = horiz.find((a) => a !== span);
+
+    // up sign: fin sticks up, so the centre of mass sits low in the bbox
+    const ys = Float32Array.from(pts, (p) => p[up]).sort();
+    const median = ys[Math.floor(ys.length / 2)];
+    const upSign = (median - rb.mn[up]) < (rb.mx[up] - median) ? 1 : -1;
+
+    // nose sign: the tail end reaches higher (fin)
+    const lo = rb.mn[length], hi = rb.mx[length], L = hi - lo;
+    let maxLo = -1e9, maxHi = -1e9;
+    for (const p of pts) {
+      const h = p[up] * upSign;
+      if (p[length] < lo + L * 0.12) maxLo = Math.max(maxLo, h);
+      else if (p[length] > hi - L * 0.12) maxHi = Math.max(maxHi, h);
+    }
+    // tail = end with the greater height -> nose is the other end
+    const noseSign = maxLo > maxHi ? 1 : -1;
+
+    return {
+      size: rb.size.map((v) => +v.toFixed(2)),
+      fullSize: full.size.map((v) => +v.toFixed(2)),
+      up: (upSign > 0 ? "+" : "-") + AX[up],
+      nose: (noseSign > 0 ? "+" : "-") + AX[length],
+      spanAxis: AX[span],
+      asym: asym.map((a) => +a.toFixed(3)),
+      spanM: +rb.size[span].toFixed(2),
+      lengthM: +rb.size[length].toFixed(2),
+      heightM: +rb.size[up].toFixed(2)
+    };
+  }
+
+  // ---- canonical pose: nose +Z, up +Y ----
+  function axisVec(s) {
+    const v = new THREE.Vector3();
+    v[s[1]] = s[0] === "-" ? -1 : 1;
+    return v;
+  }
+
+  function canonicalMatrix(a, centre) {
+    const up = axisVec(a.up), nose = axisVec(a.nose);
+    const right = new THREE.Vector3().crossVectors(up, nose);
+    // rows = right, up, nose  (canonical = M * source)
+    const m = new THREE.Matrix4().set(
+      right.x, right.y, right.z, 0,
+      up.x, up.y, up.z, 0,
+      nose.x, nose.y, nose.z, 0,
+      0, 0, 0, 1);
+    return m;
+  }
+
+  // ---- render sheet ----
+  const COLS = 8, CELL = 120;
+  const rows = Math.ceil(keys.length / COLS);
+  const canvas = document.getElementById("c");
+  canvas.width = COLS * CELL; canvas.height = rows * CELL;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+  renderer.setScissorTest(true);
+  renderer.setClearColor(0x334455);
+
+  const scene = new THREE.Scene();
+  scene.add(new THREE.AmbientLight(0xffffff, 2.2));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+  sun.position.set(-30, 100, 40);
+  scene.add(sun);
+
+  const labels = document.getElementById("labels");
+
+  let i = 0;
+  for (const key of keys) {
+    const gltf = await loader.loadAsync(`/models/${key}.glb`);
+    const a = analyse(gltf.scene);
+    RESULTS[key] = a;
+
+    const holder = new THREE.Group();
+    const M = canonicalMatrix(a);
+    gltf.scene.updateMatrixWorld(true);
+    holder.add(gltf.scene);
+    holder.matrixAutoUpdate = false;
+    holder.matrix.copy(M);
+    holder.updateMatrixWorld(true);
+
+    const box = new THREE.Box3().setFromObject(holder);
+    const c = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    const r = Math.max(size.x, size.z) * 0.62 || 1;
+
+    const col = i % COLS, row = Math.floor(i / COLS);
+    const x = col * CELL, y = (rows - 1 - row) * CELL;
+    renderer.setViewport(x, y, CELL, CELL);
+    renderer.setScissor(x, y, CELL, CELL);
+
+    const cam = new THREE.OrthographicCamera(-r, r, r, -r, 0.1, 1000);
+    if (view === "top") {
+      cam.position.set(c.x, c.y + 200, c.z);
+      cam.up.set(0, 0, 1);               // nose (+Z) points up the screen
+    } else {
+      cam.position.set(c.x + 200, c.y, c.z);
+      cam.up.set(0, 1, 0);               // nose (+Z) points to screen left
+    }
+    cam.lookAt(c);
+    scene.add(holder);
+    renderer.render(scene, cam);
+    scene.remove(holder);
+
+    const lab = document.createElement("div");
+    lab.className = "lab";
+    lab.style.left = x + 2 + "px"; lab.style.top = row * CELL + 2 + "px";
+    lab.textContent = `${key} ${a.lengthM}m`;
+    labels.appendChild(lab);
+    i++;
+  }
+  document.title = "DONE";
+</script>
+</body>
+</html>
