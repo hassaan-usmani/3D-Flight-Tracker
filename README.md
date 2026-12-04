@@ -27,10 +27,10 @@ You need **Node.js 18+** and **Python 3.8+** (with the `venv` module) and an
 internet connection. Then:
 
 ```bash
-git clone <this repository's URL>
-cd <the folder>
-npm run setup      # once: installs everything, converts the 3D models (about a minute)
-npm start          # http://localhost:3000
+git clone https://github.com/hassaan-usmani/3D-Flight-Tracker.git
+cd 3D-Flight-Tracker
+npm run setup
+npm start
 ```
 
 `npm run setup` does it all: it installs the Node packages, creates a private
@@ -633,10 +633,7 @@ The code is under the [MIT licence](LICENSE).
 
 That does not cover everything the app uses:
 
-* **3D models** (`models/`): their authors and licences are not recorded yet; see
-  [`models/README.md`](models/README.md) and fill it in before you publish or
-  redistribute them. `millennium_falcon.gltf` is a fan model of a Lucasfilm design
-  and is not used by the app.
+* **3D models** (`models/`): Models sourced from https://github.com/Flightradar24/fr24-3d-models
 * **Flight data** comes from FlightRadar24 through the unofficial
   [`FlightRadarAPI`](https://pypi.org/project/FlightRadarAPI/) package. FlightRadar24's
   terms limit it to personal, non-commercial use; keep the request rate low (the
